@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Netflix - Login</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#141414;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.login-box{
+background:black;
+padding:40px;
+border-radius:8px;
+width:300px;
+text-align:center;
+}
+
+.logo{
+color:#bd9207ea;
+font-size:32px;
+font-weight:bold;
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:none;
+border-radius:4px;
+}
+
+button{
+width:100%;
+padding:10px;
+background:#bd9207ea;
+border:none;
+color:white;
+font-weight:bold;
+border-radius:4px;
+cursor:pointer;
+}
+
+button:hover{
+background:#dddbdb;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+<div class="logo">FLEXTE</div>
+
+<input type="text" id="user" placeholder="Usuario">
+<input type="password" id="pass" placeholder="Contraseña">
+
+<button onclick="login()">Entrar</button>
+
+</div>
+
+<script>
+
+function login(){
+
+let user = document.getElementById("user").value;
+let pass = document.getElementById("pass").value;
+
+if(user !== "" && pass !== ""){
+window.location.href = "paguina2.html";
+}else{
+alert("Completa los campos");
+}
+
+}
+
+</script>
+
+</body>
+</html>

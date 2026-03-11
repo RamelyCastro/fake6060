@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>FLEXTE - Explorar</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#141414;
+color:white;
+}
+
+/* NAVBAR */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:black;
+}
+
+.logo{
+color:#2a09e5;
+font-size:30px;
+font-weight:bold;
+}
+
+/* BUSCADOR */
+
+.search-box input{
+padding:10px;
+border:none;
+border-radius:4px;
+}
+
+/* SECCION */
+
+.section{
+padding:30px 40px;
+}
+
+.section h2{
+margin-bottom:20px;
+}
+
+/* GRID PELICULAS */
+
+.movies{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+gap:20px;
+}
+
+/* TARJETAS */
+
+.movie{
+position:relative;
+height:300px;
+border-radius:6px;
+overflow:hidden;
+cursor:pointer;
+transition:0.3s;
+background:#333;
+}
+
+/* IMAGEN */
+
+.movie img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+}
+
+/* TEXTO SOBRE IMAGEN */
+
+.movie span{
+position:absolute;
+bottom:0;
+left:0;
+width:100%;
+background:rgba(0,0,0,0.6);
+text-align:center;
+padding:8px;
+font-size:14px;
+}
+
+/* EFECTO HOVER */
+
+.movie:hover{
+transform:scale(1.08);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+
+<div class="logo">FLEXTE</div>
+
+<div class="search-box">
+<input type="text" id="search" placeholder="Buscar película...">
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>Películas</h2>
+
+<div class="movies" id="movies">
+
+<div class="movie">
+<img src="img/stranger.jpg">
+<span>Stranger Things</span>
+</div>
+
+<div class="movie">
+<img src="img/breakingbad.jpg">
+<span>Breaking Bad</span>
+</div>
+
+<div class="movie">
+<img src="img/witcher.jpg">
+<span>The Witcher</span>
+</div>
+
+<div class="movie">
+<img src="img/moneyheist.jpg">
+<span>Money Heist</span>
+</div>
+
+<div class="movie">
+<img src="img/dark.jpg">
+<span>Dark</span>
+</div>
+
+<div class="movie">
+<img src="img/narcos.jpg">
+<span>Narcos</span>
+</div>
+
+<div class="movie">
+<img src="img/wednesday.jpg">
+<span>Wednesday</span>
+</div>
+
+<div class="movie">
+<img src="img/lucifer.jpg">
+<span>Lucifer</span>
+</div>
+
+<div class="movie">
+<img src="img/crown.jpg">
+<span>The Crown</span>
+</div>
+
+<div class="movie">
+<img src="img/blackmirror.jpg">
+<span>Black Mirror</span>
+</div>
+
+<div class="movie">
+<img src="img/peaky.jpg">
+<span>Peaky Blinders</span>
+</div>
+
+<div class="movie">
+<img src="img/vikings.jpg">
+<span>Vikings</span>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const search = document.getElementById("search");
+const movies = document.querySelectorAll(".movie");
+
+search.addEventListener("keyup", function(){
+
+let filter = search.value.toLowerCase();
+
+movies.forEach(movie => {
+
+let text = movie.textContent.toLowerCase();
+
+if(text.includes(filter)){
+movie.style.display = "block";
+}else{
+movie.style.display = "none";
+}
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
